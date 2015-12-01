@@ -59,11 +59,11 @@ The "M" version of MobvistaSDK.
     
 * **Sample：**
 ```//初始化MVNativeAdManager
-MVNativeAdManager *adManager = [[MVNativeAdManager alloc] initWithUnitID:@"100" fbPlacementId:nil forNumAdsRequested:10 presentingViewController:self];
+MVNativeAdManager *adManager = [[MVNativeAdManager alloc] initWithUnitID:unit_native fbPlacementId:fb_id forNumAdsRequested:num presentingViewController:self];
 adManager.delegate = self;
 
 //预加载广告
-[[MVSDK sharedInstance] preloadNativeAdsWithUnitId:unit_native fbPlacementId:fb_id forNumAdsRequested:10];
+[[MVSDK sharedInstance] preloadNativeAdsWithUnitId:unit_native fbPlacementId:fb_id forNumAdsRequested:num];
 
 //加载广告
 [adManager loadAds];
@@ -86,7 +86,7 @@ adManager.delegate = self;
 
 * **Sample：**
 ```//初始化MVNativeAdManager
-MVWallAdManager *adManager = [[MVWallAdManager alloc] initWithUnitID:@"101" presentingViewController:self];
+MVWallAdManager *adManager = [[MVWallAdManager alloc] initWithUnitID:unitid_wall presentingViewController:self];
 
 //预加载广告
 [[MVSDK sharedInstance] preloadAppWallAdsWithUnitId:unitid_wall];
