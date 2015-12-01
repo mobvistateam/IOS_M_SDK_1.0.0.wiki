@@ -98,3 +98,15 @@ MVWallAdManager *adManager = [[MVWallAdManager alloc] initWithUnitID:@"101" pres
 [adManager setAppWallTitle:@"YOYOYO" titleColor:customWhiteColor];
 [adManager setAppWallNavBarTintColor:ColorFromRGB(121, 112, 206)];
 ```
+**## 返回的数据格式 MVCampaign**
+* @property (nonatomic, copy  ) NSString       *adId;//广告id
+* @property (nonatomic, copy  ) NSString       *packageName;//软件appstore的appid
+* @property (nonatomic, copy  ) NSString       *appName;//app的名字
+* @property (nonatomic, copy  ) NSString       *appDesc;//app的描述
+* @property (nonatomic, copy  ) NSString       *appSize;//app的大小
+* @property (nonatomic, copy  ) NSString       *iconUrl;//广告app的logo地址
+* @property (nonatomic, copy  ) NSString       *imageUrl;//广告的大图地址
+* @property (nonatomic, copy  ) NSString       *adCall;//广告点击按钮的描述文字
+* @property (nonatomic, assign) MVAdSourceType type;//广告来源
+* @property (nonatomic, assign) double      timestamp;//时间戳
+
