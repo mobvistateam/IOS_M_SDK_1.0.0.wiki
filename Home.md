@@ -52,7 +52,7 @@ The "M" version of MobvistaSDK.
 * 1.确保SDK已经初始化。
 * 2.`#import <MVSDK/MVNativeAdManager.h>`
 * 3.初始化MVNativeAdManager并设置MVNativeAdManager的delegate
-* 4.通过MVNativeAdManager的`- (void)loadAds`和`- (void)preloadAds`方法来加载和预加载数据，并可以通过delegate的回调来得到结果。
+* 4.通过MVNativeAdManager的`- (void)loadAds`和MVSDK的`- (void)preloadNativeAdsWithUnitId:(nonnull NSString *)unitId fbPlacementId:(nullable NSString *)fbPlacementId forNumAdsRequested:(NSUInteger)numAdsRequested`方法来加载和预加载数据，`- (void)loadAds`可以通过delegate的回调来得到结果。
 * 5.得到广告后，通过`- (void)registerViewForInteraction:(nonnull UIView *)view withCampaign:(nonnull MVCampaign )campaign`方法来注册广告显示的view到SDK，后续用户在点击这个view的时候会直接跳转广告展示。
 * 6.如果需要将view解除和广告的绑定，则调用`- (void)unregisterView:(nonnull UIView *)view`方法
 * 7.如果引入了FBAudienceNetwork.framework，SDK将会根据开发者后台配置决定是否请求Facebook广告，如果请求，SDK将会把数据转化成统一的数据结构MVCampaign返回。如果没有引入FBAudienceNetwork.framework，无论后台配置如何，都不会请求Facebook广告。
@@ -63,7 +63,7 @@ MVNativeAdManager *adManager = [[MVNativeAdManager alloc] initWithUnitID:@"100" 
 adManager.delegate = self;
 
 //预加载广告
-[adManager preloadAds];
+[[MVSDK sharedInstance] preloadNativeAdsWithUnitId:unit_native fbPlacementId:fb_id forNumAdsRequested:10];
 
 //加载广告
 [adManager loadAds];
@@ -79,7 +79,7 @@ adManager.delegate = self;
 * 1.确保SDK已经初始化。
 * 2.`#import <MVSDK/MVWallAdManager.h>`
 * 3.初始化MVWallAdManager
-* 4.可以通过MVWallAdManager的`- (void)preloadAds`方法来预加载数据，提高数据显示速度。
+* 4.可以通过MVSDK的`- (void)preloadAppWallAdsWithUnitId:(nonnull NSString *)unitId`方法来预加载数据，提高数据显示速度。
 * 5.通过MVWallAdManager的`- (void)loadWallIconToView:(nonnull UIView *)view withIconImage:(nonnull UIImage *)image`的方法设置广告墙的入口。传过来的view可以是一个空view，由SDK来添加入口图片和小红点。开发者也可以将传过来的view其中的subview指定tag，从而让SDK替换其图片和控制小红点。例如：将view其中一个子subview的tag设置为TAG_IMAGEVIEW，SDK将认为此view为入口图片的view，将在程序运行时替换其图片，如果将view其中另外一个子subview的tag设置为TAG_REDVIEW，SDK将认为此view为小红点的view，将在程序运行时依据小红点的规则控制其显隐。第一种方法较为简单方便，第二种方法更加灵活。
 * 6.广告墙的样式可通过一系列API进行一定程度上的定制。
 * 7.如果MVWallAdManager在程序中作为临时变量创建，当墙的入口加载到view中之后，当前MVWallAdManager占用的内存将随着view的销毁而销毁。如果MVWallAdManager是作为全局变量创建，墙的入口加载到view中之后，MVWallAdManager的retain count加1，则view销毁后，MVWallAdManager的retain count减1。
@@ -89,7 +89,7 @@ adManager.delegate = self;
 MVWallAdManager *adManager = [[MVWallAdManager alloc] initWithUnitID:@"101" presentingViewController:self];
 
 //预加载广告
-[adManager preloadAds];
+[[MVSDK sharedInstance] preloadAppWallAdsWithUnitId:unitid_wall];
 
 //将view设置为App Wall入口
 [adManager loadWallIconToView:self.appWallView withDefaultIconImage:[UIImage imageNamed:@"appwall-icon.jpg"]];
