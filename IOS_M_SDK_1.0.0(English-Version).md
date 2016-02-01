@@ -53,7 +53,7 @@ The "M" version of MobvistaSDK.
 * 2.`#import <MVSDK/MVNativeAdManager.h>`
 * 3.Init `MVNativeAdManager` and set the delegate of `MVNativeAdManager`
 * 4.Call`- (void)loadAds` method in `MVNativeAdManager` and `- (void)preloadNativeAdsWithUnitId:(nonnull NSString *)unitId fbPlacementId:(nullable NSString *)fbPlacementId forNumAdsRequested:(NSUInteger)numAdsRequested` method in `MVSDK` to preload and load ads data;get the value of `- (void)loadAds` through callback of the delegate
-* 5.Register the ads view to SDK through the `- (void)registerViewForInteraction:(nonnull UIView *)view withCampaign:(nonnull MVCampaign )campaign` method when you get the ads data;the ad will show when the view is clicked
+* 5.Register the ads view to SDK by calling the `- (void)registerViewForInteraction:(nonnull UIView *)view withCampaign:(nonnull MVCampaign )campaign` method when you get the ads data;the ad will show when the view is clicked
 * 6.Call `- (void)unregisterView:(nonnull UIView *)view` method if you want to terminate the bound of view and ad
 * 7.The `FBAudienceNetwork.framework` is mandatory for Facebook Ads. The SDK will request Facebook ads if Facebook has been configured on the [M-Portal](http://mmonetization.com/unit) and the SDK will convert the Facebook ads data to `MVCampaign` data structure.
     
