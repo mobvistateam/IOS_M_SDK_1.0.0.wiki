@@ -33,7 +33,7 @@ The "M" version of MobvistaSDK.
 
 **Note：Facebook SDK Integration Guideline: https://developers.facebook.com/docs/audience-network/getting-started?locale=en_US**
  
-* 3.In the "Build Settings" tab of your project,find the "ther Linker Flags" button and add an flag:`-ObjC`. Please note it's case sensitive.
+* 3.In the "Build Settings" tab of your project,find the "ther Linker Flags" button and add a flag:`-ObjC`. Please note it's case sensitive.
 
 * 4.Because of the "App Transport Security" in iOS9,you have to modify the `info.plist` of your project to allow http connection:
 * Add an `NSAPPTransportSecurity` Dictionary in the `info.plist`;add an Boolean called `NSAllowArbitraryLoads` and set the value to `Yes`
