@@ -1,0 +1,114 @@
+Welcome to the IOS_M_SDK_1.0.0 wiki!
+###Mobvista SDk M
+
+###V1.0.0
+
+The "M" version of MobvistaSDK.
+    
+## In This Version:
+* 1.Native ads. The M-SDK gives you access to an ad's individiual assets so you can lay them out the way you want to
+* 2.AppWall.With one click of the entrance image, the AppWall will show automatically
+* 3.Integrated with Facebook Audience Network
+* **4.The iOS Version should be 7 or above**
+* 5.Using M-SDK will make your app size 1MB larger; 2MB larger if using both the M-SDK and the FaceBook SDK
+
+
+## Preparation
+* 1.Import the jar packages below to the libs of your project
+* 2.Add dependent system library as below:
+* `libsqlite3.tbd` (`libsqlite3.dylib` if Xcode Version is under 7)
+* `libz.tbd` (`libz.dylib` if Xcode Version is under 7)
+* `AdSupport.framwork`
+* `StoreKit.framewrok`
+* `QuartzCore.framework`
+* `CoreLocation.framework`
+* `CoreTelephony.framework`
+* `MobileCoreServices.framework`
+* `Accelerate.framework`
+* `SystemConfiguration.framework`
+* `FBAudienceNetwork.framework` （for Facebook Ads）
+* `CoreMotion.framework`（for Facebook Ads）
+* `AVFoundation.framework`（for Facebook Ads）
+* `CoreMedia.framework`（for Facebook Ads）
+
+**Note：Facebook SDK Integration Guideline：https://developers.facebook.com/docs/audience-network/getting-started?locale=en_US**
+
+* 3.In the "Build Settings" tab of your project,find the "ther Linker Flags" button and add an flag:`-ObjC`. Please note it's case sensitive.
+
+* 4.Because of the "App Transport Security" of iOS9,you have to modify the `info.plist` of your project to allow http connection:
+* Add an `NSAPPTransportSecurity` Dictionary in the `info.plist`;add an boolean called `NSAllowArbitraryLoads` and set the value to `Yes`
+    
+    
+## Notes For FaceBook SDK Integration
+**The iOS version shoule be 7 or above to use Facebook SDK**
+
+## SDK Initialization
+* 1.In the `- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions` method in AppDelegate,call the init-method：
+* `[[MVSDK sharedInstance] setAppID:@"appID” ApiKey:@“apiKey”];` AppID and ApiKey are available on [M-Portal](http://mmonetization.com)
+* The SDK will get the configuration information from server while initializing
+
+
+## Native Ads Integration
+* 1.Make sure the SDK has already been initialized
+* 2.`#import <MVSDK/MVNativeAdManager.h>`
+* 3.Init `MVNativeAdManager` and set the delegate of `MVNativeAdManager`
+* 4.Call`- (void)loadAds` method in `MVNativeAdManager` and `- (void)preloadNativeAdsWithUnitId:(nonnull NSString *)unitId fbPlacementId:(nullable NSString *)fbPlacementId forNumAdsRequested:(NSUInteger)numAdsRequested` method in `MVSDK` to preload and load ads data;get the value of `- (void)loadAds` through callback of the delegate
+* 5.Register the ads view to SDK through the `- (void)registerViewForInteraction:(nonnull UIView *)view withCampaign:(nonnull MVCampaign )campaign` method when you get the ads data;the ad will show when the view is clicked
+* 6.Call `- (void)unregisterView:(nonnull UIView *)view` method if you want to terminate the bound of view and ad
+* 7.The `FBAudienceNetwork.framework` is mandatory for FaceBook Ads. The SDK will request FaceBook ads if FaceBook has been configured on the [M-Portal](http://mmonetization.com/unit) and the SDK will convert the FaceBook ads data to `MVCampaign` data structure.
+    
+* **Sample：**
+```
+//Init MVNativeAdManager
+MVNativeAdManager *adManager = [[MVNativeAdManager alloc] initWithUnitID:unit_native fbPlacementId:fb_id forNumAdsRequested:num presentingViewController:self];
+adManager.delegate = self;
+
+//prelaod
+[[MVSDK sharedInstance] preloadNativeAdsWithUnitId:unit_native fbPlacementId:fb_id forNumAdsRequested:num];
+
+//laod
+[adManager loadAds];
+
+//register ads View
+[adManager registerViewForInteraction:self.nativeDemoView withCampaign:self.currentAd];
+
+//unregister ads view
+[adManager unregisterView:self.nativeDemoView];
+```
+
+## Appwall Integration
+* 1.Make sure the SDK has already been initialized
+* 2.`#import <MVSDK/MVWallAdManager.h>`
+* 3.Init MVWallAdManager
+* 4.Call `- (void)preloadAppWallAdsWithUnitId:(nonnull NSString *)unitId` method in MVSDK to preload ads data
+* 5.Set the entrance image by calling `- (void)loadWallIconToView:(nonnull UIView *)view withIconImage:(nonnull UIImage *)image` method.The view you send can be null and the SDK will handle the entrance image and red dot on the entrance image. You can also appoint a tag for the subview in the view you sent to SDK thus the SDK will replace the entrance image and also take control of the red dot on the entrance image. For Example: If you set the tag of one subview in view as`TAG_IMAGEVIEW`，SDK will take this subview as the view of entrance iamge; If you set the tag of another subview in view as`TAG_REDVIEW`,SDK will take this subview as the view of red dot.
+* 6.The UI of AppWall can be customized through a series of API
+* 7.If the `MVWallAdManager` has been created as temporary variable, the memory occupied by `MVWallAdManager` will be cleared when the view which has already loaded the AppWall entrance is destroyed. 
+* 8.If the `MVWallAdManager` has been created as temporary variable, the `retain count` of `MVWallAdManager` will add "1" when the entrance has been loaded to the view and minus "1" when the view is destroyed. 
+* **Sample：**
+```
+//Init MVNativeAdManager
+MVWallAdManager *adManager = [[MVWallAdManager alloc] initWithUnitID:unitid_wall presentingViewController:self];
+
+//Preload
+[[MVSDK sharedInstance] preloadAppWallAdsWithUnitId:unitid_wall];
+
+//Set view as entrance of App Wall
+[adManager loadWallIconToView:self.appWallView withDefaultIconImage:[UIImage imageNamed:@"appwall-icon.jpg"]];
+
+//Customize App Wall UI
+[adManager setAppWallTitle:@"YOYOYO" titleColor:customWhiteColor];
+[adManager setAppWallNavBarTintColor:ColorFromRGB(121, 112, 206)];
+```
+**## MVCampaign Data Structure**
+* @property (nonatomic, copy  ) NSString       *adId;//Offerid
+* @property (nonatomic, copy  ) NSString       *packageName;//appid of this application in AppStore
+* @property (nonatomic, copy  ) NSString       *appName;//Name of this application
+* @property (nonatomic, copy  ) NSString       *appDesc;//Description of this application
+* @property (nonatomic, copy  ) NSString       *appSize;//Size of this application
+* @property (nonatomic, copy  ) NSString       *iconUrl;//Logo URL of this application
+* @property (nonatomic, copy  ) NSString       *imageUrl;//image(1200*627) URL of this application
+* @property (nonatomic, copy  ) NSString       *adCall;//text on Call-to-Action button
+* @property (nonatomic, assign) MVAdSourceType type;//ad source
+* @property (nonatomic, assign) double      timestamp;//timestamp
+
