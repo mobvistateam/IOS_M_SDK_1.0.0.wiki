@@ -6,11 +6,11 @@ Welcome to the IOS_M_SDK_1.0.0 wiki!
 The "M" version of MobvistaSDK.
     
 ## In This Version:
-* 1.Native ads. The M-SDK gives you access to an ad's individiual assets so you can lay them out the way you want to
-* 2.AppWall.With one click of the entrance image, the AppWall will show automatically
+* 1.Native ads. The M-SDK gives you access to an ad's individual assets so you can lay them out the way you want to
+* 2.AppWall.With one click of the entrance image, the App Wall will show automatically
 * 3.Integrated with Facebook Audience Network
 * **4.The iOS Version should be 7 or above**
-* 5.Using M-SDK will make your app size 1MB larger; 2MB larger if using both the M-SDK and the FaceBook SDK
+* 5.Using M-SDK will make your app size 1MB larger; 2MB larger if using both the M-SDK and the Facebook SDK
 
 
 ## Preparation
@@ -31,16 +31,16 @@ The "M" version of MobvistaSDK.
 * `AVFoundation.framework`（for Facebook Ads）
 * `CoreMedia.framework`（for Facebook Ads）
 
-**Note：Facebook SDK Integration Guideline：https://developers.facebook.com/docs/audience-network/getting-started?locale=en_US**
-
+**Note：Facebook SDK Integration Guideline: https://developers.facebook.com/docs/audience-network/getting-started?locale=en_US**
+ 
 * 3.In the "Build Settings" tab of your project,find the "ther Linker Flags" button and add an flag:`-ObjC`. Please note it's case sensitive.
 
 * 4.Because of the "App Transport Security" of iOS9,you have to modify the `info.plist` of your project to allow http connection:
-* Add an `NSAPPTransportSecurity` Dictionary in the `info.plist`;add an boolean called `NSAllowArbitraryLoads` and set the value to `Yes`
+* Add an `NSAPPTransportSecurity` Dictionary in the `info.plist`;add an Boolean called `NSAllowArbitraryLoads` and set the value to `Yes`
     
     
-## Notes For FaceBook SDK Integration
-**The iOS version shoule be 7 or above to use Facebook SDK**
+## Notes For Facebook SDK Integration
+**The iOS version should be 7 or above to use Facebook SDK**
 
 ## SDK Initialization
 * 1.In the `- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions` method in AppDelegate,call the init-method：
@@ -55,7 +55,7 @@ The "M" version of MobvistaSDK.
 * 4.Call`- (void)loadAds` method in `MVNativeAdManager` and `- (void)preloadNativeAdsWithUnitId:(nonnull NSString *)unitId fbPlacementId:(nullable NSString *)fbPlacementId forNumAdsRequested:(NSUInteger)numAdsRequested` method in `MVSDK` to preload and load ads data;get the value of `- (void)loadAds` through callback of the delegate
 * 5.Register the ads view to SDK through the `- (void)registerViewForInteraction:(nonnull UIView *)view withCampaign:(nonnull MVCampaign )campaign` method when you get the ads data;the ad will show when the view is clicked
 * 6.Call `- (void)unregisterView:(nonnull UIView *)view` method if you want to terminate the bound of view and ad
-* 7.The `FBAudienceNetwork.framework` is mandatory for FaceBook Ads. The SDK will request FaceBook ads if FaceBook has been configured on the [M-Portal](http://mmonetization.com/unit) and the SDK will convert the FaceBook ads data to `MVCampaign` data structure.
+* 7.The `FBAudienceNetwork.framework` is mandatory for Facebook Ads. The SDK will request Facebook ads if Facebook has been configured on the [M-Portal](http://mmonetization.com/unit) and the SDK will convert the Facebook ads data to `MVCampaign` data structure.
     
 * **Sample：**
 ```
@@ -81,7 +81,7 @@ adManager.delegate = self;
 * 2.`#import <MVSDK/MVWallAdManager.h>`
 * 3.Init MVWallAdManager
 * 4.Call `- (void)preloadAppWallAdsWithUnitId:(nonnull NSString *)unitId` method in MVSDK to preload ads data
-* 5.Set the entrance image by calling `- (void)loadWallIconToView:(nonnull UIView *)view withIconImage:(nonnull UIImage *)image` method.The view you send can be null and the SDK will handle the entrance image and red dot on the entrance image. You can also appoint a tag for the subview in the view you sent to SDK thus the SDK will replace the entrance image and also take control of the red dot on the entrance image. For Example: If you set the tag of one subview in view as`TAG_IMAGEVIEW`，SDK will take this subview as the view of entrance iamge; If you set the tag of another subview in view as`TAG_REDVIEW`,SDK will take this subview as the view of red dot.
+* 5.Set the entrance image by calling `- (void)loadWallIconToView:(nonnull UIView *)view withIconImage:(nonnull UIImage *)image` method.The view you send can be null and the SDK will handle the entrance image and red dot on the entrance image. You can also appoint a tag for the subview in the view you sent to SDK thus the SDK will replace the entrance image and also take control of the red dot on the entrance image. For Example: If you set the tag of one subview in view as`TAG_IMAGEVIEW`，SDK will take this subview as the view of entrance image; If you set the tag of another subview in view as`TAG_REDVIEW`,SDK will take this subview as the view of red dot.
 * 6.The UI of AppWall can be customized through a series of API
 * 7.If the `MVWallAdManager` has been created as temporary variable, the memory occupied by `MVWallAdManager` will be cleared when the view which has already loaded the AppWall entrance is destroyed. 
 * 8.If the `MVWallAdManager` has been created as temporary variable, the `retain count` of `MVWallAdManager` will add "1" when the entrance has been loaded to the view and minus "1" when the view is destroyed. 
