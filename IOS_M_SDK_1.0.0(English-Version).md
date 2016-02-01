@@ -26,10 +26,10 @@ The "M" version of MobvistaSDK.
 * `MobileCoreServices.framework`
 * `Accelerate.framework`
 * `SystemConfiguration.framework`
-* `FBAudienceNetwork.framework` （for Facebook Ads）
-* `CoreMotion.framework`（for Facebook Ads）
-* `AVFoundation.framework`（for Facebook Ads）
-* `CoreMedia.framework`（for Facebook Ads）
+* `FBAudienceNetwork.framework` (for Facebook Ads)
+* `CoreMotion.framework`(for Facebook Ads)
+* `AVFoundation.framework`(for Facebook Ads)
+* `CoreMedia.framework`(for Facebook Ads)
 
 **Note：Facebook SDK Integration Guideline: https://developers.facebook.com/docs/audience-network/getting-started?locale=en_US**
  
