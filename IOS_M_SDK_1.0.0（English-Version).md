@@ -84,7 +84,7 @@ adManager.delegate = self;
 * 5.Set the entrance image by calling `- (void)loadWallIconToView:(nonnull UIView *)view withIconImage:(nonnull UIImage *)image` method.The view you send can be null and the SDK will handle the entrance image and red dot on the entrance image. You can also appoint a tag for the subview in the view you sent to SDK thus the SDK will replace the entrance image and also take control of the red dot on the entrance image. For Example: If you set the tag of one subview in view as`TAG_IMAGEVIEW`，SDK will take this subview as the view of entrance image; If you set the tag of another subview in view as`TAG_REDVIEW`,SDK will take this subview as the view of red dot.
 * 6.The UI of AppWall can be customized through a series of API
 * 7.If the `MVWallAdManager` has been created as temporary variable, the memory occupied by `MVWallAdManager` will be cleared when the view which has already loaded the AppWall entrance is destroyed. 
-* 8.If the `MVWallAdManager` has been created as temporary variable, the `retain count` of `MVWallAdManager` will add "1" when the entrance has been loaded to the view and minus "1" when the view is destroyed. 
+* 8.If the `MVWallAdManager` has been created as permanent variable, the `retain count` of `MVWallAdManager` will add "1" when the entrance has been loaded to the view and minus "1" when the view is destroyed. 
 * **Sample：**
 ```
 //Init MVNativeAdManager
