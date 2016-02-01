@@ -44,7 +44,7 @@ The "M" version of MobvistaSDK.
 
 ## SDK Initialization
 * 1.In the `- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions` method in AppDelegate,call the init-method：
-* `[[MVSDK sharedInstance] setAppID:@"appID” ApiKey:@“apiKey”];` AppID and ApiKey are available on [M-Portal](http://mmonetization.com)
+* `[[MVSDK sharedInstance] setAppID:@"appID” ApiKey:@“apiKey”]`; AppID and ApiKey are available on [M-Portal](http://mmonetization.com)
 * The SDK will get the configuration information from server while initializing
 
 
