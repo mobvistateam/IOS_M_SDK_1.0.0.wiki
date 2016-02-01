@@ -107,7 +107,7 @@ MVWallAdManager *adManager = [[MVWallAdManager alloc] initWithUnitID:unitid_wall
 * @property (nonatomic, copy  ) NSString       *appDesc;//Description of this application
 * @property (nonatomic, copy  ) NSString       *appSize;//Size of this application
 * @property (nonatomic, copy  ) NSString       *iconUrl;//Logo URL of this application
-* @property (nonatomic, copy  ) NSString       *imageUrl;//image(1200*627) URL of this application
+* @property (nonatomic, copy  ) NSString       *imageUrl;//image(1200x627) URL of this application
 * @property (nonatomic, copy  ) NSString       *adCall;//text on Call-to-Action button
 * @property (nonatomic, assign) MVAdSourceType type;//ad source
 * @property (nonatomic, assign) double      timestamp;//timestamp
