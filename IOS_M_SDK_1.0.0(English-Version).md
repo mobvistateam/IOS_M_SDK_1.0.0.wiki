@@ -10,7 +10,7 @@ The "M" version of MobvistaSDK.
 * 2.AppWall.With one click of the entrance image, the App Wall will show automatically
 * 3.Integrated with Facebook Audience Network
 * **4.The iOS Version should be 7 or above**
-* 5.Using M-SDK will make your app size 1MB larger; 2MB larger if using both the M-SDK and the Facebook SDK
+* 5.Using M-SDK will make your app size 1MB larger; 2MB larger if both the M-SDK and the Facebook SDK are integrated
 
 
 ## Preparation
