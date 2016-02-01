@@ -58,7 +58,7 @@ The "M" version of MobvistaSDK.
 * 7.The `FBAudienceNetwork.framework` is mandatory for Facebook Ads. The SDK will request Facebook ads if Facebook has been configured on the [M-Portal](http://mmonetization.com/unit) and the SDK will convert the Facebook ads data to `MVCampaign` data structure.
     
 * **Sample：**
-```
+```objective-c
 //Init MVNativeAdManager
 MVNativeAdManager *adManager = [[MVNativeAdManager alloc] initWithUnitID:unit_native fbPlacementId:fb_id forNumAdsRequested:num presentingViewController:self];
 adManager.delegate = self;
@@ -86,7 +86,7 @@ adManager.delegate = self;
 * 7.If the `MVWallAdManager` has been created as temporary variable, the memory occupied by `MVWallAdManager` will be cleared when the view which has already loaded the AppWall entrance is destroyed. 
 * 8.If the `MVWallAdManager` has been created as permanent variable, the `retain count` of `MVWallAdManager` will add "1" when the entrance has been loaded to the view and minus "1" when the view is destroyed. 
 * **Sample：**
-```
+```objective-c
 //Init MVNativeAdManager
 MVWallAdManager *adManager = [[MVWallAdManager alloc] initWithUnitID:unitid_wall presentingViewController:self];
 
